@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import WeatherKit
 
 struct WeatherView: View {
     @Environment(WeatherViewModel.self) private var viewModel
