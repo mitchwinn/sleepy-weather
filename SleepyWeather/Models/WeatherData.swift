@@ -10,11 +10,13 @@ struct WeatherSnapshot {
 
 extension CurrentWeather {
     var temperatureFormatted: String {
-        temperature.formatted(.measurement(width: .abbreviated, usage: .weather))
+        Measurement(value: temperature.value.rounded(), unit: temperature.unit)
+            .formatted(.measurement(width: .abbreviated, usage: .weather))
     }
 
     var feelsLikeFormatted: String {
-        apparentTemperature.formatted(.measurement(width: .abbreviated, usage: .weather))
+        Measurement(value: apparentTemperature.value.rounded(), unit: apparentTemperature.unit)
+            .formatted(.measurement(width: .abbreviated, usage: .weather))
     }
 
     var humidityPercent: Int {
@@ -32,7 +34,8 @@ extension HourWeather {
     }
 
     var temperatureFormatted: String {
-        temperature.formatted(.measurement(width: .abbreviated, usage: .weather))
+        Measurement(value: temperature.value.rounded(), unit: temperature.unit)
+            .formatted(.measurement(width: .abbreviated, usage: .weather))
     }
 }
 
@@ -44,10 +47,12 @@ extension DayWeather {
     }
 
     var highFormatted: String {
-        highTemperature.formatted(.measurement(width: .abbreviated, usage: .weather))
+        Measurement(value: highTemperature.value.rounded(), unit: highTemperature.unit)
+            .formatted(.measurement(width: .abbreviated, usage: .weather))
     }
 
     var lowFormatted: String {
-        lowTemperature.formatted(.measurement(width: .abbreviated, usage: .weather))
+        Measurement(value: lowTemperature.value.rounded(), unit: lowTemperature.unit)
+            .formatted(.measurement(width: .abbreviated, usage: .weather))
     }
 }
