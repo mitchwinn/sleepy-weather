@@ -1,17 +1,13 @@
-//
-//  SleepyWeatherApp.swift
-//  SleepyWeather
-//
-//  Created by Mitch Winn on 4/18/26.
-//
-
 import SwiftUI
 
 @main
 struct SleepyWeatherApp: App {
+    @State private var viewModel = WeatherViewModel()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(viewModel)
         }
     }
 }

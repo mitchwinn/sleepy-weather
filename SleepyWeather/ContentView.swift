@@ -1,24 +1,21 @@
-//
-//  ContentView.swift
-//  SleepyWeather
-//
-//  Created by Mitch Winn on 4/18/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(WeatherViewModel.self) private var viewModel
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if viewModel.hasCompletedOnboarding {
+                WeatherView()
+            } else {
+                OnboardingView()
+            }
         }
-        .padding()
+        .animation(.easeInOut(duration: 0.6), value: viewModel.hasCompletedOnboarding)
     }
 }
 
 #Preview {
     ContentView()
+        .environment(WeatherViewModel())
 }
